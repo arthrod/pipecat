@@ -24,6 +24,7 @@ from pipecat.transports.services.helpers.daily_rest import (
     DailyRoomParams,
     DailyRoomProperties,
 )
+from security import safe_command
 
 load_dotenv(override=True)
 
@@ -113,8 +114,7 @@ async def start_bot(request: Request) -> JSONResponse:
             raise HTTPException(status_code=500, detail=f"Failed to spawn VM: {e}")
     else:
         try:
-            subprocess.Popen(
-                [f"python -m bot -u {room.url} -t {token}"],
+            safe_command.run(subprocess.Popen, [f"python -m bot -u {room.url} -t {token}"],
                 shell=True,
                 bufsize=1,
                 cwd=os.path.dirname(os.path.abspath(__file__)),

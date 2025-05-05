@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from pipecat.transports.services.helpers.daily_rest import DailyRESTHelper, DailyRoomParams
+from security import safe_command
 
 # Load environment variables from .env file
 load_dotenv(override=True)
@@ -110,8 +111,7 @@ async def bot_connect(request: Request) -> Dict[Any, Any]:
     # Start the bot process
     try:
         bot_file = "news_bot"
-        proc = subprocess.Popen(
-            [f"python3 -m {bot_file} -u {room_url} -t {token}"],
+        proc = safe_command.run(subprocess.Popen, [f"python3 -m {bot_file} -u {room_url} -t {token}"],
             shell=True,
             bufsize=1,
             cwd=os.path.dirname(os.path.abspath(__file__)),
