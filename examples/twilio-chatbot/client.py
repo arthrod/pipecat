@@ -11,7 +11,6 @@ import io
 import os
 import sys
 import wave
-import xml.etree.ElementTree as ET
 from uuid import uuid4
 
 import aiofiles
@@ -35,6 +34,7 @@ from pipecat.transports.network.websocket_client import (
     WebsocketClientParams,
     WebsocketClientTransport,
 )
+import defusedxml.ElementTree
 
 load_dotenv(override=True)
 
@@ -53,7 +53,7 @@ async def download_twiml(server_url: str) -> str:
 
 
 def get_stream_url_from_twiml(twiml: str) -> str:
-    root = ET.fromstring(twiml)
+    root = defusedxml.ElementTree.fromstring(twiml)
     # TODO(aleix): add error checking.
     stream_element = root.find(".//Stream")  # Finds the first <Stream> element
     url = stream_element.get("url")
