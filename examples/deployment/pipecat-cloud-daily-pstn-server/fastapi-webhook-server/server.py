@@ -173,7 +173,7 @@ async def dial(request: RoomRequest, raw_request: Request):
     logger.debug(f"Making API call to Daily: {url} {headers} {payload}")
 
     try:
-        response = requests.post(url, json=payload, headers=headers)
+        response = requests.post(url, json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         response_data = response.json()
         logger.debug(f"Response: {response_data}")
