@@ -1,4 +1,4 @@
-import random
+import secrets
 
 # Define categories and words for the Word Wrangler game
 WORD_CATEGORIES = {
@@ -664,6 +664,6 @@ def generate_game_words(num_words=20):
     all_words = list(set(all_words))
 
     # Randomly select words
-    selected_words = random.sample(all_words, min(num_words, len(all_words)))
+    selected_words = secrets.SystemRandom().sample(all_words, min(num_words, len(all_words)))
 
     return selected_words
