@@ -29,6 +29,7 @@ from pipecat.transports.services.helpers.daily_rest import (
     DailyRoomProperties,
     DailyRoomSipParams,
 )
+from security import safe_command
 
 load_dotenv(override=True)
 
@@ -119,7 +120,7 @@ async def start_bot(room_details: Dict[str, str], body: Dict[str, Any], example:
 
     try:
         command_parts = shlex.split(bot_proc)
-        subprocess.Popen(command_parts, bufsize=1, cwd=os.path.dirname(os.path.abspath(__file__)))
+        safe_command.run(subprocess.Popen, command_parts, bufsize=1, cwd=os.path.dirname(os.path.abspath(__file__)))
         return True
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to start subprocess: {e}")
@@ -145,7 +146,7 @@ async def start_twilio_bot(room_details: Dict[str, str], call_id: str) -> bool:
 
     try:
         command_parts = shlex.split(bot_proc)
-        subprocess.Popen(command_parts, bufsize=1, cwd=os.path.dirname(os.path.abspath(__file__)))
+        safe_command.run(subprocess.Popen, command_parts, bufsize=1, cwd=os.path.dirname(os.path.abspath(__file__)))
         return True
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to start subprocess: {e}")
