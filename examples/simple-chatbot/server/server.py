@@ -33,6 +33,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 
 from pipecat.transports.services.helpers.daily_rest import DailyRESTHelper, DailyRoomParams
+from security import safe_command
 
 # Load environment variables from .env file
 load_dotenv(override=True)
@@ -152,8 +153,7 @@ async def start_agent(request: Request):
     # Spawn a new bot process
     try:
         bot_file = get_bot_file()
-        proc = subprocess.Popen(
-            [f"python3 -m {bot_file} -u {room_url} -t {token}"],
+        proc = safe_command.run(subprocess.Popen, [f"python3 -m {bot_file} -u {room_url} -t {token}"],
             shell=True,
             bufsize=1,
             cwd=os.path.dirname(os.path.abspath(__file__)),
@@ -184,8 +184,7 @@ async def rtvi_connect(request: Request) -> Dict[Any, Any]:
     # Start the bot process
     try:
         bot_file = get_bot_file()
-        proc = subprocess.Popen(
-            [f"python3 -m {bot_file} -u {room_url} -t {token}"],
+        proc = safe_command.run(subprocess.Popen, [f"python3 -m {bot_file} -u {room_url} -t {token}"],
             shell=True,
             bufsize=1,
             cwd=os.path.dirname(os.path.abspath(__file__)),
